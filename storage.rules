@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Paste into Firebase Console → Build → Storage → Rules → Publish.
+// "CORS" in DevTools on uploads usually means the write was denied (403); fix rules + stay logged in.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /spots/{spotId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
